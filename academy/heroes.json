@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-11",
+  "updated": "2026-11-22",
   "items": [],
   "students": [
     {
@@ -489,6 +489,312 @@
           "badge": "وسام الإنجاز",
           "category": "تميز",
           "date": "",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-01",
+      "name": "عبير نور",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/١",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-02",
+      "name": "فارس إحسان",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/٤",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-03",
+      "name": "فرح علاء",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/١",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-04",
+      "name": "كنان علي",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/٤",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-05",
+      "name": "مأمون محمود",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/٣",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-06",
+      "name": "محمد عبدالرحمن",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/٤",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-07",
+      "name": "ملاك إبراهيم",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/٢",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-08",
+      "name": "ميلا خالد",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/٢",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-09",
+      "name": "هاشم حسين",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/٤",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-10",
+      "name": "ألين محمد",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/١",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-11",
+      "name": "تالا محمد",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/٢",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-12",
+      "name": "جود عصام",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/١",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-13",
+      "name": "جوري عبدالله",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/٢",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-14",
+      "name": "رغد سليم",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/١",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-15",
+      "name": "سما سمير",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/٢",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-16",
+      "name": "شيماء حمادي",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/١",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "nov22-17",
+      "name": "صالح مراد",
+      "fullNameConsent": true,
+      "grade": "الصف الأول الابتدائي",
+      "section": "١/٣",
+      "approved": true,
+      "guardianConsent": true,
+      "achievements": [
+        {
+          "skill": "المشاركة وإنجاز أنشطة الرياضيات في الأكاديمية",
+          "badge": "وسام الإنجاز",
+          "category": "تميز",
+          "date": "2026-11-22",
           "approved": true
         }
       ]
