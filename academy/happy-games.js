@@ -11,7 +11,7 @@ var chapters={
 3:{name:'مدينة الأنماط',emoji:'🌈',sub:'اكتشف النمط',mode:'stars',sample:'3-4'},
 4:{name:'مغامرة الأعداد',emoji:'🎈',sub:'حتى العدد ١٠',mode:'balloons',sample:'4-6'},
 5:{name:'كنز العشرين',emoji:'🗝️',sub:'حتى العدد ٢٠',mode:'treasure',sample:'5-5'},
-6:{name:'مهرجان الجمع',emoji:'🧺',sub:'هيا نجمع',mode:'garden',sample:'6-1'}
+6:{name:'قصص الجمع',emoji:'🧺',sub:'هيا نجمع',mode:'garden',sample:'6-1'}
 };
 function character(who){
  const boy=who==='mishmish',name=boy?'بدر':'لولو';
