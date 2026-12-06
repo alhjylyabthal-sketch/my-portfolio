@@ -133,6 +133,12 @@ function additionTask(skill,type,seed){
  let a=chooseNumber(1,5,seed*2),b=chooseNumber(1,5,seed*3+1);
  if(skill==='addZero'){if(seed%2===0)a=0;else b=0;}
  const total=a+b,visual=sumVisual(a,b);
+ if(skill==='addStory'){
+  const scenes=[['🐇','في الحديقة أرانب، ثم جاءت أرانب أخرى. كم أرنبًا أصبح في الحديقة؟','أرنبًا'],['🌷','في الحديقة ورود، ثم أضيفت إليها ورود أخرى. كم وردةً أصبحت في الحديقة؟','وردةً'],['🦋','على الأزهار فراشات، ثم جاءت فراشات أخرى. كم فراشةً أصبحت على الأزهار؟','فراشةً'],['🍎','في السلة تفاحات، ثم أضيفت إليها تفاحات أخرى. كم تفاحةً أصبحت في السلة؟','تفاحةً']];
+  const scene=scenes[pos(type,scenes.length)];
+  const groups='<div style="display:grid;gap:12px;width:100%;justify-items:center">'+picture(a,scene[0])+'<strong style="font-size:24px">+</strong>'+picture(b,scene[0])+'</div>';
+  return numQ(scene[1],groups,total,0,12,seed,'المجموع '+arabic(total)+' '+scene[2]+'.');
+ }
  if(skill==='verticalAdd'){
   return numQ('اجمع الأعداد المكتوبة رأسيًا.',
     '<div class="math-vertical"><div>'+arabic(a)+'</div><div class="under">+ '+arabic(b)+'</div><div>؟</div></div>',
