@@ -133,6 +133,23 @@ function additionTask(skill,type,seed){
  let a=chooseNumber(1,5,seed*2),b=chooseNumber(1,5,seed*3+1);
  if(skill==='addZero'){if(seed%2===0)a=0;else b=0;}
  const total=a+b,visual=sumVisual(a,b);
+ if(skill==='addModel'){
+  const first=pairVisual(a,b);
+  if(unit===0)return numQ('مثّل المجموعتين، ثم عدّ العناصر كلها. كم عنصرًا أصبح لدينا؟',first,total,0,12,seed,'نضم المجموعة الأولى إلى الثانية، ثم نعدّ جميع العناصر. '+arabic(a)+' + '+arabic(b)+' = '+arabic(total)+'.');
+  if(unit===1)return makeQuestion('أي جملة جمع تمثل المجموعتين في الصورة؟',first,
+   operationsChoices(a,b,total,seed),'كل مجموعة تمثل عددًا؛ نجمع العددين لنكتب جملة الجمع الصحيحة.',seed);
+  if(unit===2){
+   const options=[[a,b],[a+1,b],[a,b+1],[Math.max(1,a-1),b+1]];
+   const unique=[...new Map(options.map(v=>[v[0]+','+v[1],v])).values()];
+   return makeQuestion('اختر الرسم الذي يمثل جملة الجمع '+arabic(a)+' + '+arabic(b)+'.',frameText(arabic(a)+' + '+arabic(b)),
+    reorder(unique.map(v=>htmlChoice(pairVisual(v[0],v[1]),v[0]===a&&v[1]===b)),seed),
+    'نبحث عن مجموعتين: الأولى فيها '+arabic(a)+' والثانية فيها '+arabic(b)+' عناصر.',seed);
+  }
+  if(unit===3)return makeQuestion('أي صورة تمثل جمع '+arabic(a)+' و'+arabic(b)+'؟',frameText('لاحظ المجموعتين'),
+   [htmlChoice(sumVisual(a,b),true),htmlChoice(sumVisual(a+1,b),false),htmlChoice(sumVisual(a,Math.max(0,b-1)),false)],
+   'التمثيل الصحيح يوضح '+arabic(a)+' عناصر في مجموعة و'+arabic(b)+' في المجموعة الأخرى.',seed);
+  return numQ('أكمل تمثيل الجمع بعد ضم المجموعتين.',visual,total,0,12,seed,arabic(a)+' + '+arabic(b)+' = '+arabic(total)+'.');
+ }
  if(skill==='addStory'){
   const scenes=[['🐇','في الحديقة أرانب، ثم جاءت أرانب أخرى. كم أرنبًا أصبح في الحديقة؟','أرنبًا'],['🌷','في الحديقة ورود، ثم أضيفت إليها ورود أخرى. كم وردةً أصبحت في الحديقة؟','وردةً'],['🦋','على الأزهار فراشات، ثم جاءت فراشات أخرى. كم فراشةً أصبحت على الأزهار؟','فراشةً'],['🍎','في السلة تفاحات، ثم أضيفت إليها تفاحات أخرى. كم تفاحةً أصبحت في السلة؟','تفاحةً']];
   const scene=scenes[pos(type,scenes.length)];
