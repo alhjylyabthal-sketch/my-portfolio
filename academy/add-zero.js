@@ -28,24 +28,22 @@ function makeZeroQuestions(attempt){
 }
 
 function makeSolveQuestions(attempt){
- const a=2+attempt%3,b=1+(attempt+1)%3,c=3+attempt%3,d=2+attempt%2,e=2+(attempt+2)%3,f=1+attempt%3;
- const t=(prompt,visual,expected,explain,kind='number')=>({...typed(prompt,visual,expected,explain,kind),sourceSkill:'addSolve'});
- const pick=(prompt,visual,options,explain)=>({...makeQuestion(prompt,visual,options,explain,attempt),sourceSkill:'addSolve'});
+ const a=5-(attempt%3),b=3+(attempt%2),c=3+(attempt%2),d=2,e=4,f=5-(attempt%3);
+ const t=(prompt,visual,expected,explain,kind='equation',icon='🐇')=>({...typed(prompt,visual,expected,explain,kind),sourceSkill:'addSolve',modelIcon:icon});
+ const equation=(label,x,y,icon)=>t(label+' — أعدّ المجموعتين، ثم أكتب جملة الجمع.',pair(x,y,icon),[x,y,x+y],'عدد عناصر المجموعة الأولى '+ar(x)+'، وعدد عناصر المجموعة الثانية '+ar(y)+'، والمجموع '+ar(x+y)+'.');
+ const proof=makeQuestion('استدلّ: أي جملة جمع تمثّل مجموعتي التيجان؟',pair(2,4,'👑'),[
+  {text:ar(2)+' + '+ar(4)+' = '+ar(6),html:eq(ar(2),ar(4),ar(6)),correct:true},
+  {text:ar(2)+' + '+ar(3)+' = '+ar(5),html:eq(ar(2),ar(3),ar(5)),correct:false},
+  {text:ar(3)+' + '+ar(4)+' = '+ar(7),html:eq(ar(3),ar(4),ar(7)),correct:false}
+ ],'نعدّ تاجين في المجموعة الأولى وأربعة تيجان في المجموعة الثانية؛ المجموع ستة.',attempt);
+ proof.sourceSkill='addSolve';
  return [
-  pick('مع لولو تفاحات عددها '+ar(a)+'، وأعطاها بدر تفاحات أخرى عددها '+ar(b)+'. كيف نمثّل المسألة؟','<div style="font-size:52px">🧺</div>',[
-   {text:'أضع '+ar(a)+'، ثم أضيف '+ar(b),correct:true},
-   {text:'أضع '+ar(a)+' فقط',correct:false},
-   {text:'أزيل '+ar(b)+' بدلًا من إضافتها',correct:false}
-  ],'نمثل التفاحات التي كانت مع لولو، ثم نضيف التفاحات التي أعطاها بدر.'),
-  t('في الحديقة أرانب عددها '+ar(c)+'، وجاءت أرانب أخرى عددها '+ar(d)+'. مثّل المسألة في المجموعتين، ثم تحقّق.', '<div style="font-size:48px">🌳 🐇 🌳</div>',[c,d],'نمثل '+ar(c)+' في المجموعة الأولى و'+ar(d)+' في الثانية؛ فيصبح عدد الأرانب '+ar(c+d)+'.','model'),
-  t('على الطاولة مكعبات عددها '+ar(e)+'، ووضع بدر مكعبات أخرى عددها '+ar(f)+'. انظر إلى التمثيل واكتب عدد المكعبات جميعها.',pair(e,f,'🟦'),[e+f],'نعدّ المكعبات في المجموعتين، فنجد أن عددها '+ar(e+f)+'.'),
-  t('في الحوض سمكات عددها '+ar(b)+'، ثم أضيفت إليه سمكات أخرى عددها '+ar(c)+'. اكتب جملة الجمع التي تمثّل المسألة.',pair(b,c,'🐟'),[b,c,b+c],'نبدأ بالعدد '+ar(b)+'، ثم نضيف '+ar(c)+'؛ فيصبح المجموع '+ar(b+c)+'.','equation'),
-  pick('استدلّ: مع بدر أقلام عددها '+ar(a)+'، وأعطته لولو أقلامًا أخرى عددها '+ar(d)+'. أيّ تمثيل يُظهر القصة بالترتيب؟','<div style="font-size:45px">✏️</div>',[
-   {text:ar(a)+' ثم '+ar(d),correct:true},
-   {text:ar(a)+' ثم '+ar(d+1),correct:false},
-   {text:ar(a+1)+' ثم '+ar(d),correct:false}
-  ].map(o=>({...o,html:o.text.split(' ثم ').map((n,i)=>'<span style="display:inline-block;padding:5px;border:1px solid #aacfcf;border-radius:9px;margin:3px" aria-label="'+n+' أقلام">'+('✏️'.repeat(Number(n.replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-0x660)))))+'</span>').join('<span> + </span>')})),'التمثيل الصحيح يحتوي على '+ar(a)+' أولًا، ثم '+ar(d)+' أخرى.'),
-  t('تحدّي التطبيق: في سلة لولو برتقالات عددها '+ar(c)+'، وأعطاها بدر برتقالات أخرى عددها '+ar(b)+'. مثّل المسألة بأشيائك، ثم اكتب عدد البرتقالات جميعها.', '<div style="font-size:52px">🧺 🍊</div>',[c+b],'نمثّل '+ar(c)+' ثم نضيف '+ar(b)+'؛ فيصبح عدد البرتقالات '+ar(c+b)+'.')
+  equation('فرسان القلعة',a,b,'🏇'),
+  equation('تماسيح النهر',c,d,'🐊'),
+  equation('تيجان القلعة',e,f,'👑'),
+  t('أمثّل: في النهر تماسيح عددها '+ar(2+attempt%3)+'، وجاءت تماسيح أخرى عددها '+ar(3)+'. أضع التماسيح في المجموعتين، ثم أكتب الناتج.','<div style="font-size:44px" aria-hidden="true">🌊</div>',[2+attempt%3,3,5+attempt%3],'نمثّل المجموعتين ثم نعدّ جميع التماسيح.','modelResult','🐊'),
+  proof,
+  equation('أطبّق: دروع الفرسان',3,4+(attempt%2),'🛡️')
  ];
 }
 questionsFor=function(lesson,requested){
@@ -56,15 +54,15 @@ questionsFor=function(lesson,requested){
 function input(label,value,disabled){
  return '<input class="zero-answer-field" aria-label="'+label+'" inputmode="numeric" pattern="[0-9٠-٩۰-۹]+" maxlength="2" autocomplete="off" value="'+(value===undefined?'':ar(value))+'" placeholder="؟" '+(disabled?'disabled':'')+'>';
 }
-function modelGroup(i,num,done){
- return '<div class="zero-model-group" data-zero-group="'+i+'"><small>المجموعة '+(i===0?'الأولى':'الثانية')+'</small><div class="zero-model-items" role="img" aria-label="'+ar(num)+' أرانب">'+(num?'🐇'.repeat(num):'فارغة')+'</div><div class="zero-counter"><button type="button" data-zero-step="-1" aria-label="أزل أرنبًا" '+(done||num===0?'disabled':'')+'>−</button><output data-zero-count="'+num+'">'+ar(num)+'</output><button type="button" data-zero-step="1" aria-label="أضف أرنبًا" '+(done||num===10?'disabled':'')+'>+</button></div></div>';
+function modelGroup(i,num,done,icon='🐇'){
+ return '<div class="zero-model-group" data-zero-group="'+i+'"><small>المجموعة '+(i===0?'الأولى':'الثانية')+'</small><div class="zero-model-items" role="img" aria-label="'+ar(num)+' عناصر">'+(num?icon.repeat(num):'فارغة')+'</div><div class="zero-counter"><button type="button" data-zero-step="-1" aria-label="أنقص عنصرًا" '+(done||num===0?'disabled':'')+'>−</button><output data-zero-count="'+num+'">'+ar(num)+'</output><button type="button" data-zero-step="1" aria-label="أضف عنصرًا" '+(done||num===10?'disabled':'')+'>+</button></div></div>';
 }
 function answerForm(s,q){
  const done=s.selected!==null,v=q.response||[];
  let fields=q.zeroKind==='equation'
   ?'<div class="zero-equation" dir="rtl">'+input('العدد الأول',v[0],done)+'<b>+</b>'+input('العدد الثاني',v[1],done)+'<b>=</b>'+input('ناتج الجمع',v[2],done)+'</div>'
-  :q.zeroKind==='model'
-   ?'<div class="zero-pair zero-model-pair" dir="rtl">'+modelGroup(0,v[0]||0,done)+'<b>+</b>'+modelGroup(1,v[1]||0,done)+'</div>'
+  :['model','modelResult'].includes(q.zeroKind)
+   ?'<div class="zero-pair zero-model-pair" dir="rtl">'+modelGroup(0,v[0]||0,done,q.modelIcon)+'<b>+</b>'+modelGroup(1,v[1]||0,done,q.modelIcon)+'</div>'+(q.zeroKind==='modelResult'?'<label>عدد العناصر جميعها '+input('ناتج الجمع',v[2],done)+'</label>':'')
    :input('إجابتي',v[0],done);
  return '<form class="zero-answer-form" data-zero-answer="1" novalidate>'+fields+(done?'':'<button class="primary zero-check" type="submit">تحقّق من إجابتي</button>')+'</form>';
 }
@@ -87,7 +85,7 @@ document.addEventListener('submit',event=>{
  if(!session||!['6-4','6-5'].includes(session.lesson.code)||session.selected!==null)return;
  const q=session.questions[session.index];if(!q?.zeroKind)return;
  const fields=Array.from(form.querySelectorAll('.zero-answer-field'));
- const values=q.zeroKind==='model'?Array.from(form.querySelectorAll('[data-zero-count]'),el=>Number(el.dataset.zeroCount)):fields.map(el=>numberValue(el.value));
+ const values=['model','modelResult'].includes(q.zeroKind)?[...Array.from(form.querySelectorAll('[data-zero-count]'),el=>Number(el.dataset.zeroCount)),...fields.map(el=>numberValue(el.value))]:fields.map(el=>numberValue(el.value));
  if(values.length!==q.expected.length||values.some(x=>x===null)){showToast('أكمل جميع الأعداد أولًا');fields.find(el=>numberValue(el.value)===null)?.focus();return;}
  q.response=values;
  const good=values.every((v,i)=>v===q.expected[i]);
@@ -99,8 +97,8 @@ document.addEventListener('click',event=>{
  const group=button.closest('[data-zero-group]'),out=group.querySelector('[data-zero-count]');
  const count=Math.max(0,Math.min(10,Number(out.dataset.zeroCount)+Number(button.dataset.zeroStep)));
  out.dataset.zeroCount=count;out.textContent=ar(count);
- const items=group.querySelector('.zero-model-items');items.textContent=count?'🐇'.repeat(count):'فارغة';
- items.setAttribute('aria-label',ar(count)+' أرانب');
+ const items=group.querySelector('.zero-model-items');const icon=session.questions[session.index].modelIcon||'🐇';items.textContent=count?icon.repeat(count):'فارغة';
+ items.setAttribute('aria-label',ar(count)+' عناصر');
  group.querySelector('[data-zero-step="-1"]').disabled=count===0;
  group.querySelector('[data-zero-step="1"]').disabled=count===10;
 });
