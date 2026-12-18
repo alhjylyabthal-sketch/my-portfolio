@@ -1,4 +1,4 @@
-/* Six varied, automatically scored tasks for lesson 6-4 only. */
+/* Varied, automatically scored tasks for lessons 6-4 and 6-5. */
 (function () {
 'use strict';
 const oldQuestions=questionsFor, oldRender=renderQuestion;
@@ -26,7 +26,30 @@ function makeZeroQuestions(attempt){
   typed('أطبّق: في سلة لولو تفاحات عددها '+ar(j)+'، ولم تضف إليها أي تفاحة. أكتب جملة الجمع كاملة.',pair(j,0,'🍎'),[j,0,j],'كان العدد '+ar(j)+' ولم يُضف إليه شيء؛ فبقي '+ar(j)+'.','equation')
  ];
 }
+
+function makeSolveQuestions(attempt){
+ const a=2+attempt%3,b=1+(attempt+1)%3,c=3+attempt%3,d=2+attempt%2,e=2+(attempt+2)%3,f=1+attempt%3;
+ const t=(prompt,visual,expected,explain,kind='number')=>({...typed(prompt,visual,expected,explain,kind),sourceSkill:'addSolve'});
+ const pick=(prompt,visual,options,explain)=>({...makeQuestion(prompt,visual,options,explain,attempt),sourceSkill:'addSolve'});
+ return [
+  pick('مع لولو تفاحات عددها '+ar(a)+'، وأعطاها بدر تفاحات أخرى عددها '+ar(b)+'. كيف نمثّل المسألة؟','<div style="font-size:52px">🧺</div>',[
+   {text:'أضع '+ar(a)+'، ثم أضيف '+ar(b),correct:true},
+   {text:'أضع '+ar(a)+' فقط',correct:false},
+   {text:'أزيل '+ar(b)+' بدلًا من إضافتها',correct:false}
+  ],'نمثل التفاحات التي كانت مع لولو، ثم نضيف التفاحات التي أعطاها بدر.'),
+  t('في الحديقة أرانب عددها '+ar(c)+'، وجاءت أرانب أخرى عددها '+ar(d)+'. مثّل المسألة في المجموعتين، ثم تحقّق.', '<div style="font-size:48px">🌳 🐇 🌳</div>',[c,d],'نمثل '+ar(c)+' في المجموعة الأولى و'+ar(d)+' في الثانية؛ فيصبح عدد الأرانب '+ar(c+d)+'.','model'),
+  t('على الطاولة مكعبات عددها '+ar(e)+'، ووضع بدر مكعبات أخرى عددها '+ar(f)+'. انظر إلى التمثيل واكتب عدد المكعبات جميعها.',pair(e,f,'🟦'),[e+f],'نعدّ المكعبات في المجموعتين، فنجد أن عددها '+ar(e+f)+'.'),
+  t('في الحوض سمكات عددها '+ar(b)+'، ثم أضيفت إليه سمكات أخرى عددها '+ar(c)+'. اكتب جملة الجمع التي تمثّل المسألة.',pair(b,c,'🐟'),[b,c,b+c],'نبدأ بالعدد '+ar(b)+'، ثم نضيف '+ar(c)+'؛ فيصبح المجموع '+ar(b+c)+'.','equation'),
+  pick('استدلّ: مع بدر أقلام عددها '+ar(a)+'، وأعطته لولو أقلامًا أخرى عددها '+ar(d)+'. أيّ تمثيل يُظهر القصة بالترتيب؟','<div style="font-size:45px">✏️</div>',[
+   {text:ar(a)+' ثم '+ar(d),correct:true},
+   {text:ar(a)+' ثم '+ar(d+1),correct:false},
+   {text:ar(a+1)+' ثم '+ar(d),correct:false}
+  ].map(o=>({...o,html:o.text.split(' ثم ').map((n,i)=>'<span style="display:inline-block;padding:5px;border:1px solid #aacfcf;border-radius:9px;margin:3px" aria-label="'+n+' أقلام">'+('✏️'.repeat(Number(n.replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-0x660)))))+'</span>').join('<span> + </span>')})),'التمثيل الصحيح يحتوي على '+ar(a)+' أولًا، ثم '+ar(d)+' أخرى.'),
+  t('تحدّي التطبيق: في سلة لولو برتقالات عددها '+ar(c)+'، وأعطاها بدر برتقالات أخرى عددها '+ar(b)+'. مثّل المسألة بأشيائك، ثم اكتب عدد البرتقالات جميعها.', '<div style="font-size:52px">🧺 🍊</div>',[c+b],'نمثّل '+ar(c)+' ثم نضيف '+ar(b)+'؛ فيصبح عدد البرتقالات '+ar(c+b)+'.')
+ ];
+}
 questionsFor=function(lesson,requested){
+ if(!lesson.testType&&lesson.code==='6-5')return makeSolveQuestions(progress[lesson.code]?.attempts||0);
  if(!lesson.testType&&lesson.code==='6-4')return makeZeroQuestions(progress[lesson.code]?.attempts||0);
  return oldQuestions(lesson,requested);
 };
@@ -47,8 +70,8 @@ function answerForm(s,q){
 }
 renderQuestion=function(s,q){
  let html=oldRender(s,q);
- if(s.lesson.code!=='6-4')return html;
- html=html.replace('<h2>قصص الجمع</h2>','<h2>مغامرة الجمع إلى الصفر</h2>');
+ if(!['6-4','6-5'].includes(s.lesson.code))return html;
+ html=html.replace('<h2>قصص الجمع</h2>',s.lesson.code==='6-5'?'<h2>مغامرة: أمثّل المسألة</h2>':'<h2>مغامرة الجمع إلى الصفر</h2>');
  if(!q.zeroKind)return html;
  return html.replace(/<div class="options" role="group" aria-label="خيارات الإجابة">[\s\S]*?<\/div>\s*(?=<div class="feedback|<div class="quiz-footer">)/,answerForm(s,q))
   .replace('اضغط على الإجابة الصحيحة','أكمل المهمة ثم تحقّق من إجابتك');
@@ -61,7 +84,7 @@ document.addEventListener('submit',event=>{
  const form=event.target.closest?.('[data-zero-answer]');
  if(!form)return;
  event.preventDefault();
- if(!session||session.lesson.code!=='6-4'||session.selected!==null)return;
+ if(!session||!['6-4','6-5'].includes(session.lesson.code)||session.selected!==null)return;
  const q=session.questions[session.index];if(!q?.zeroKind)return;
  const fields=Array.from(form.querySelectorAll('.zero-answer-field'));
  const values=q.zeroKind==='model'?Array.from(form.querySelectorAll('[data-zero-count]'),el=>Number(el.dataset.zeroCount)):fields.map(el=>numberValue(el.value));
@@ -72,7 +95,7 @@ document.addEventListener('submit',event=>{
 });
 document.addEventListener('click',event=>{
  const button=event.target.closest?.('[data-zero-step]');
- if(!button||!session||session.lesson.code!=='6-4'||session.selected!==null)return;
+ if(!button||!session||!['6-4','6-5'].includes(session.lesson.code)||session.selected!==null)return;
  const group=button.closest('[data-zero-group]'),out=group.querySelector('[data-zero-count]');
  const count=Math.max(0,Math.min(10,Number(out.dataset.zeroCount)+Number(button.dataset.zeroStep)));
  out.dataset.zeroCount=count;out.textContent=ar(count);
