@@ -1,4 +1,4 @@
-/* Varied, automatically scored tasks for lessons 6-4 and 6-5. */
+/* Varied, automatically scored tasks for lessons 6-4, 6-5 and 6-7. */
 (function () {
 'use strict';
 const oldQuestions=questionsFor, oldRender=renderQuestion;
@@ -46,7 +46,27 @@ function makeSolveQuestions(attempt){
   equation('أطبّق: دروع الفرسان',3,4+(attempt%2),'🛡️')
  ];
 }
+function makeCompose789Questions(attempt){
+ const a=2+(attempt%4),b=3+(attempt%3),c=4+(attempt%3);
+ const t=(prompt,visual,expected,explain,kind='number',icon='⭐')=>({...typed(prompt,visual,expected,explain,kind),sourceSkill:'compose789',modelIcon:icon});
+ const missing=(total,part,icon)=>t('أكمل العدد الناقص لتكوين العدد '+ar(total)+'.',basket(part,icon,'الجزء الأول')+eq(ar(part),'؟',ar(total)),[total-part],'نضيف '+ar(total-part)+' إلى '+ar(part)+' فيصبح المجموع '+ar(total)+'.');
+ const proof=makeQuestion('استدلّ: أي جملة جمع تكوّن العدد ٩؟','<div style="font-size:44px" aria-hidden="true">🔑</div>',[
+  {text:ar(c)+' + '+ar(9-c)+' = ٩',html:eq(ar(c),ar(9-c),'٩'),correct:true},
+  {text:ar(c)+' + '+ar(8-c)+' = ٩',html:eq(ar(c),ar(8-c),'٩'),correct:false},
+  {text:ar(c)+' + '+ar(10-c)+' = ٩',html:eq(ar(c),ar(10-c),'٩'),correct:false}
+ ],'مجموع '+ar(c)+' و'+ar(9-c)+' يساوي ٩.',attempt);
+ proof.sourceSkill='compose789';
+ return [
+  missing(7,a,'🍎'),
+  t('أعدّ النجوم في المجموعتين، ثم أكتب جملة الجمع.',pair(7-a,a,'⭐'),[7-a,a,7],'الجزء الأول '+ar(7-a)+'، والجزء الثاني '+ar(a)+'، والمجموع ٧.','equation'),
+  missing(8,b,'💎'),
+  t('أمثّل العدد ٨: أضع في المجموعة الأولى زهورًا عددها '+ar(b)+'، وأكمل المجموعة الثانية حتى يصبح المجموع ٨.',eq(ar(b),'؟','٨'),[b,8-b],'نضع '+ar(b)+' في المجموعة الأولى و'+ar(8-b)+' في الثانية؛ فيكون المجموع ٨.','model','🌷'),
+  proof,
+  t('أطبّق: مع بدر قطع عددها '+ar(c)+'، ويريد أن يصبح لديه ٩ قطع. كم قطعة يحتاج إليها؟',basket(c,'🟦','القطع الموجودة')+eq(ar(c),'؟','٩'),[9-c],'يحتاج إلى قطع إضافية عددها '+ar(9-c)+' ليصبح المجموع ٩.')
+ ];
+}
 questionsFor=function(lesson,requested){
+ if(!lesson.testType&&lesson.code==='6-7')return makeCompose789Questions(progress[lesson.code]?.attempts||0);
  if(!lesson.testType&&lesson.code==='6-5')return makeSolveQuestions(progress[lesson.code]?.attempts||0);
  if(!lesson.testType&&lesson.code==='6-4')return makeZeroQuestions(progress[lesson.code]?.attempts||0);
  return oldQuestions(lesson,requested);
@@ -68,8 +88,8 @@ function answerForm(s,q){
 }
 renderQuestion=function(s,q){
  let html=oldRender(s,q);
- if(!['6-4','6-5'].includes(s.lesson.code))return html;
- html=html.replace('<h2>قصص الجمع</h2>',s.lesson.code==='6-5'?'<h2>مغامرة: أمثّل المسألة</h2>':'<h2>مغامرة الجمع إلى الصفر</h2>');
+ if(!['6-4','6-5','6-7'].includes(s.lesson.code))return html;
+ html=html.replace('<h2>قصص الجمع</h2>',s.lesson.code==='6-7'?'<h2>كنز الأعداد ٧، ٨، ٩</h2>':s.lesson.code==='6-5'?'<h2>مغامرة: أمثّل المسألة</h2>':'<h2>مغامرة الجمع إلى الصفر</h2>');
  if(!q.zeroKind)return html;
  return html.replace(/<div class="options" role="group" aria-label="خيارات الإجابة">[\s\S]*?<\/div>\s*(?=<div class="feedback|<div class="quiz-footer">)/,answerForm(s,q))
   .replace('اضغط على الإجابة الصحيحة','أكمل المهمة ثم تحقّق من إجابتك');
@@ -82,7 +102,7 @@ document.addEventListener('submit',event=>{
  const form=event.target.closest?.('[data-zero-answer]');
  if(!form)return;
  event.preventDefault();
- if(!session||!['6-4','6-5'].includes(session.lesson.code)||session.selected!==null)return;
+ if(!session||!['6-4','6-5','6-7'].includes(session.lesson.code)||session.selected!==null)return;
  const q=session.questions[session.index];if(!q?.zeroKind)return;
  const fields=Array.from(form.querySelectorAll('.zero-answer-field'));
  const values=['model','modelResult'].includes(q.zeroKind)?[...Array.from(form.querySelectorAll('[data-zero-count]'),el=>Number(el.dataset.zeroCount)),...fields.map(el=>numberValue(el.value))]:fields.map(el=>numberValue(el.value));
@@ -93,7 +113,7 @@ document.addEventListener('submit',event=>{
 });
 document.addEventListener('click',event=>{
  const button=event.target.closest?.('[data-zero-step]');
- if(!button||!session||!['6-4','6-5'].includes(session.lesson.code)||session.selected!==null)return;
+ if(!button||!session||!['6-4','6-5','6-7'].includes(session.lesson.code)||session.selected!==null)return;
  const group=button.closest('[data-zero-group]'),out=group.querySelector('[data-zero-count]');
  const count=Math.max(0,Math.min(10,Number(out.dataset.zeroCount)+Number(button.dataset.zeroStep)));
  out.dataset.zeroCount=count;out.textContent=ar(count);
