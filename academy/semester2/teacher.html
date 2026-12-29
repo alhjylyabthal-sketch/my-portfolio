@@ -17,7 +17,7 @@ function cloudCleanRows(rows){
  const seen=new Set(),out=[];
  for(const r of rows){
   const id=String(r.lesson||"").replace(/^s2-/,""),name=String(r.name||"").trim(),father=String(r.father||"").trim(),section=cloudSec(r.section),correct=Number(r.correct),total=Number(r.total),date=String(r.date||"");
-  if(!String(r.lesson||"").startsWith("s2-")||!cloudKnownLesson(id)||!name||/^(اختبار تقني|اختبارتقني)/.test(name+" "+father)||!["1","2","3","4"].includes(section)||!Number.isInteger(correct)||correct<0||correct>5||total!==5||!date||Number.isNaN(Date.parse(date)))continue;
+  if(!String(r.lesson||"").startsWith("s2-")||(!cloudKnownLesson(id)&&!cloudDiagId(id))||!name||/^(اختبار تقني|اختبارتقني)/.test(name+" "+father)||!["1","2","3","4"].includes(section)||!Number.isInteger(correct)||correct<0||correct>(cloudDiagId(id)?1:5)||total!==(cloudDiagId(id)?1:5)||!date||Number.isNaN(Date.parse(date)))continue;
   const row={uid:String(r.uid||""),name,father,section,lesson:id,correct,total,date};
   const key=JSON.stringify([cloudKey(row),id,correct,total,date]);if(seen.has(key))continue;seen.add(key);out.push(row);
  }
@@ -36,7 +36,7 @@ function cloudGroups(){
  for(const row of cloudRows){const id=cloudMatch(row);if(id){if(!byStudent.has(id))byStudent.set(id,[]);const list=byStudent.get(id);if(!list.some(x=>x.lesson===row.lesson&&x.date===row.date&&x.correct===row.correct&&x.total===row.total))list.push(row)}else{const k=cloudKey(row);if(!unmatched.has(k))unmatched.set(k,[]);unmatched.get(k).push(row)}}
  return {byStudent,unmatched}
 }
-function cloudBest(rows){const best=new Map();for(const x of rows){const old=best.get(x.lesson);if(!old||x.correct>old.correct||x.correct===old.correct&&x.date>old.date)best.set(x.lesson,x)}return best}
+function cloudBest(rows){const best=new Map();for(const x of rows){if(cloudDiagId(x.lesson))continue;const old=best.get(x.lesson);if(!old||x.correct>old.correct||x.correct===old.correct&&x.date>old.date)best.set(x.lesson,x)}return best}
 function cloudSetLink(token,id){
  const key=decodeURIComponent(token),rows=cloudRows.filter(x=>cloudKey(x)===key);
  if(!rows.length)return;
@@ -51,12 +51,25 @@ function cloudRenderNow(){
  const logout=document.getElementById("cloudLogout");if(logout)logout.hidden=!cloudLogged;const exp=document.getElementById("cloudExport");if(exp)exp.disabled=!cloudRows.length;
 }
 function cloudSide(){return '<div class="panel"><h2>مزامنة نتائج الأكاديمية | الفصل الثاني</h2><p id="cloudConnection" role="status">'+cloudEsc(cloudStatusText)+'</p><div id="cloudLogin" '+(cloudLogged?'hidden':'')+'><form onsubmit="cloudConnect(event)"><label>البريد الإلكتروني للمعلمة <input required type="email" name="email" autocomplete="username"></label><label>كلمة المرور <input required type="password" name="password" autocomplete="current-password"></label><button class="primary" type="submit">دخول ومزامنة مباشرة</button></form><p class="muted">استخدمي حساب لوحة الأكاديمية الحالي. لا تُحفظ كلمة المرور في المكتب.</p></div><button id="cloudLogout" '+(!cloudLogged?'hidden':'')+' onclick="cloudDisconnect()">إنهاء الاتصال</button><div class="line no-print"><a class="btn" href="./">الفصل الثاني للطلاب</a><button id="cloudExport" onclick="cloudDownload()" '+(!cloudRows.length?'disabled':'')+'>تصدير النتائج</button><label class="btn">استيراد ملف النتائج<input type="file" style="display:none" accept=".json,application/json" onchange="cloudImport(this)"></label></div><p class="notice">نتائج التدريب منفصلة عن درجات التقويم الصفّي؛ لا تُستبدل نتائجك اليدوية. لا تُعتمد الأسماء المتشابهة دون مراجعتك.</p></div><div id="cloudBody">'+cloudContent()+'</div>'}
+
+function cloudDiagId(id){return /^diag-(?:[1-9]|1[0-2])$/.test(id)}
+const CLOUD_DIAG_SKILLS=["العد وقراءة الأعداد","المقارنة","الترتيب","الأنماط","تمثيل الجمع","جمل الجمع والصفر"];
+function cloudDiagFirst(rows){
+ const groups=new Map();
+ for(const r of rows.filter(x=>cloudDiagId(x.lesson))){const k=JSON.stringify([cloudKey(r),r.date]);if(!groups.has(k))groups.set(k,{date:r.date,vals:{},conflict:false});const g=groups.get(k),i=Number(r.lesson.slice(5))-1;if(g.vals[i]!==undefined&&g.vals[i]!==r.correct)g.conflict=true;g.vals[i]=r.correct}
+ return [...groups.values()].filter(g=>!g.conflict&&Object.keys(g.vals).length===12).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date))[0]||null;
+}
+function cloudDiagPanel(entries){
+ const ds=entries.map(({x,attempts})=>({x,d:cloudDiagFirst(attempts),partial:attempts.some(r=>cloudDiagId(r.lesson))})),complete=ds.filter(e=>e.d);
+ return '<div class="panel"><h2>التقويم التشخيصي الإلكتروني</h2><p class="muted">أول محاولة كاملة فقط (١٢ سؤالًا). الإجابات الناقصة لا تُحسب؛ نتائج الاختيار من متعدد مؤشر أولي وليست بديلًا عن القراءة الشفهية.</p><div class="grid">'+cloudStat(complete.length,"أكملوا التقويم")+cloudStat(ds.length-complete.length,"لم تكتمل نتائجهم")+'</div>'+ (typeof ROSTER!=="undefined"?'<div class="line no-print"><button class="primary" onclick="applyCloudDiag()">اعتماد النتائج الجديدة في المكتب</button><span class="muted">لا تُستبدل أي نتيجة موجودة أو إعادة تقويم.</span></div>':'<p>صدّري النتائج إلى المكتب الذكي لاعتمادها في الخطط الفردية.</p>')+'<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الشعبة</th><th>النتيجة /١٢</th><th>مهارات تحتاج دعمًا (٠/٢)</th><th>مهارات تحتاج تعزيزًا (١/٢)</th></tr></thead><tbody>'+ds.map(({x,d,partial})=>{const good=d?Object.values(d.vals).reduce((a,b)=>a+b,0):0,low=d?CLOUD_DIAG_SKILLS.filter((_,i)=>d.vals[i*2]+d.vals[i*2+1]===0):[],mid=d?CLOUD_DIAG_SKILLS.filter((_,i)=>d.vals[i*2]+d.vals[i*2+1]===1):[];return '<tr><td>'+cloudEsc(x.name)+'</td><td>'+cloudAr(x.section)+'</td><td>'+(d?cloudAr(good):partial?'بانتظار اكتمال الإرسال':'لم يصل')+'</td><td>'+(d?cloudEsc(low.join('، ')||'—'):'—')+'</td><td>'+(d?cloudEsc(mid.join('، ')||'—'):'—')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+}
+
 function cloudContent(){
  const {byStudent,unmatched}=cloudGroups();
  const list=cloudStudents().filter(x=>!cloudSection||cloudSec(x.section)===cloudSection);
- const entries=list.map(x=>({x,attempts:byStudent.get(x.id)||[]}));const shown=entries.filter(({x,attempts})=>(cloudFilter==="all"||cloudFilter==="done"&&attempts.length||cloudFilter==="none"&&!attempts.length)&&cloudNorm(x.name).includes(cloudNorm(cloudSearch)));
- const n=entries.filter(e=>e.attempts.length).length,skills=entries.reduce((a,e)=>a+[...cloudBest(e.attempts).values()].filter(x=>x.correct>=4).length,0);
- const attemptCount=entries.reduce((a,e)=>a+e.attempts.length,0);
+ const entries=list.map(x=>({x,attempts:byStudent.get(x.id)||[]}));const shown=entries.filter(({x,attempts})=>(cloudFilter==="all"||cloudFilter==="done"&&attempts.some(x=>!cloudDiagId(x.lesson))||cloudFilter==="none"&&!attempts.some(x=>!cloudDiagId(x.lesson)))&&cloudNorm(x.name).includes(cloudNorm(cloudSearch)));
+ const n=entries.filter(e=>e.attempts.some(x=>!cloudDiagId(x.lesson))).length,skills=entries.reduce((a,e)=>a+[...cloudBest(e.attempts).values()].filter(x=>x.correct>=4).length,0);
+ const attemptCount=entries.reduce((a,e)=>a+e.attempts.filter(x=>!cloudDiagId(x.lesson)).length,0);
  const current=cloudStudents().find(x=>x.id===cloudPerson);
  const personRows=current?byStudent.get(current.id)||[]:[];
  let out='<div class="panel"><div class="line no-print"><label>الشعبة <select onchange="cloudSection=this.value;cloudPerson=\'\';cloudRenderNow()"><option value="">الجميع</option>'+[1,2,3,4].map(i=>'<option value="'+i+'" '+(cloudSection===String(i)?'selected':'')+'>أولى '+cloudAr(i)+'</option>').join('')+'</select></label><label>الحالة <select onchange="cloudFilter=this.value;cloudRenderNow()"><option value="all" '+(cloudFilter==="all"?'selected':'')+'>الجميع</option><option value="done" '+(cloudFilter==="done"?'selected':'')+'>لديهم نتائج</option><option value="none" '+(cloudFilter==="none"?'selected':'')+'>لم تصل نتائجهم</option></select></label><label>البحث <input value="'+cloudEsc(cloudSearch)+'" onchange="cloudSearch=this.value;cloudRenderNow()" placeholder="اسم الطالب"></label><button onclick="window.print()">طباعة</button></div><div class="grid">'+cloudStat(list.length,"الطلاب في الكشف")+cloudStat(n,"طلاب لديهم نتائج مطابقة")+cloudStat(attemptCount,"محاولات مسجلة")+cloudStat(skills,"مهارات متقنة (٤/٥ فأكثر)")+'</div></div>';
@@ -66,6 +79,7 @@ function cloudContent(){
  }else{
   out+='<div class="panel"><h2>متابعة الطلاب</h2><div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الشعبة</th><th>الدروس المجربة</th><th>متقنة</th><th class="no-print">التقرير</th></tr></thead><tbody>'+shown.map(({x,attempts})=>{const b=cloudBest(attempts);return '<tr><td>'+cloudEsc(x.name)+'</td><td>'+cloudAr(x.section)+'</td><td>'+cloudAr(b.size)+'</td><td>'+cloudAr([...b.values()].filter(a=>a.correct>=4).length)+'</td><td class="no-print"><button data-cloud-person="'+cloudEsc(x.id)+'">عرض</button></td></tr>'}).join('')+'</tbody></table></div>'+(!shown.length?'<p class="muted">لا توجد أسماء مطابقة للعرض.</p>':'')+'</div>'
  }
+ out+=cloudDiagPanel(entries);
  const pending=[...unmatched].filter(([k,rows])=>!cloudSection||rows[0].section===cloudSection);
  out+='<div class="panel"><h2>مطابقة أسماء الطلاب ('+cloudAr(pending.length)+')</h2><p class="muted">اختاري الاسم الصحيح في الشعبة نفسها. لا تُحتسب المحاولات غير المطابقة ضمن تقارير الطالب.</p>'+(!pending.length?'<p>لا توجد أسماء بانتظار المطابقة.</p>':pending.map(([k,rows])=>{const row=rows[0];return '<div class="line"><div><b>'+cloudEsc(row.name+' '+row.father)+'</b> · أولى '+cloudAr(row.section)+' · '+cloudAr(rows.length)+' محاولة</div><select data-cloud-match="'+cloudEsc(encodeURIComponent(k))+'"><option value="">اختاري الاسم الرسمي</option>'+cloudStudents().filter(x=>cloudSec(x.section)===row.section).map(x=>'<option value="'+cloudEsc(x.id)+'">'+cloudEsc(x.name)+'</option>').join('')+'</select></div>'}).join(''))+'</div>';
  const linked=[...new Map(cloudRows.filter(r=>cloudLinks[cloudKey(r)]).map(r=>[cloudKey(r),r])).entries()].filter(([k,r])=>!cloudSection||r.section===cloudSection);
