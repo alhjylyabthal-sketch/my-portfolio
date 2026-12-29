@@ -1,0 +1,115 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نتائج الفصل الثاني | لوحة المعلمة</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f8f7;color:#17334d;font:16px/1.7 Dubai,Tahoma,Arial,sans-serif}header{background:#17334d;color:#fff;padding:18px;border-bottom:4px solid #d8ad5c}h1{margin:0;font-size:25px}main{max-width:1100px;margin:auto;padding:12px}.panel{background:white;border:1px solid #dfebeb;border-radius:18px;padding:16px;margin:12px 0}button,.btn{display:inline-block;font:inherit;font-weight:bold;padding:10px 14px;border:1px solid #b7cece;color:#17334d;background:white;border-radius:10px;text-decoration:none;cursor:pointer}.primary{background:#087c83;color:white}.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.stat{padding:12px;background:#eaf6f3;border-radius:10px}.stat strong{display:block;font-size:28px;color:#087c83}.muted{color:#52717c;font-size:14px}.notice{padding:10px 13px;background:#fff6dc;border-radius:8px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{padding:9px;border-bottom:1px solid #e1e9e9;text-align:right}th{background:#e9f4f4}label{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}input,select{font:inherit;border:1px solid #b7cece;border-radius:8px;padding:8px;max-width:100%}form{display:grid;gap:12px;max-width:420px}button:disabled{opacity:.4}[hidden]{display:none!important}@media print{header{background:white;color:#17334d}.no-print,button,form,.notice,a{display:none!important}.table-wrap{overflow:visible}table{min-width:0}}</style></head><body><header><h1>مكتب ابتهال الذكي</h1>نتائج أكاديمية الرياضيات الصغيرة · الفصل الثاني</header><main id="app"></main><script>
+const TERM2_LESSONS=[{"id": "7-1", "chapter": 7, "name": "قصص الطرح", "week": 1, "page": 10}, {"id": "7-2", "chapter": 7, "name": "تمثيل الطرح", "week": 1, "page": 12}, {"id": "7-3", "chapter": 7, "name": "جمل الطرح", "week": 2, "page": 14}, {"id": "7-4", "chapter": 7, "name": "طرح الصفر والكل", "week": 2, "page": 16}, {"id": "7-5", "chapter": 7, "name": "أحل المسألة: أرسم صورة", "week": 2, "page": 20}, {"id": "7-6", "chapter": 7, "name": "الطرح من الأعداد: ٤، ٥، ٦", "week": 3, "page": 22}, {"id": "7-7", "chapter": 7, "name": "الطرح من الأعداد: ٧، ٨، ٩", "week": 3, "page": 24}, {"id": "7-8", "chapter": 7, "name": "الطرح من الأعداد: ١٠، ١١، ١٢", "week": 3, "page": 26}, {"id": "7-9", "chapter": 7, "name": "الطرح الرأسي", "week": 3, "page": 30}, {"id": "8-1", "chapter": 8, "name": "الجمع بالعد التصاعدي", "week": 4, "page": 38}, {"id": "8-2", "chapter": 8, "name": "الجمع باستعمال خط الأعداد", "week": 4, "page": 40}, {"id": "8-3", "chapter": 8, "name": "الطرح بالعد التنازلي", "week": 5, "page": 42}, {"id": "8-4", "chapter": 8, "name": "أحل المسألة: أكتب جملة عددية", "week": 5, "page": 46}, {"id": "8-5", "chapter": 8, "name": "الطرح باستعمال خط الأعداد", "week": 5, "page": 48}, {"id": "9-1", "chapter": 9, "name": "الآحاد والعشرات", "week": 6, "page": 58}, {"id": "9-2", "chapter": 9, "name": "أحل المسألة: أخمن ثم أتحقق", "week": 6, "page": 60}, {"id": "9-3", "chapter": 9, "name": "الأعداد حتى ٥٠", "week": 7, "page": 62}, {"id": "9-4", "chapter": 9, "name": "الأعداد حتى ١٠٠", "week": 7, "page": 64}, {"id": "9-5", "chapter": 9, "name": "التقدير", "week": 7, "page": 68}, {"id": "9-6", "chapter": 9, "name": "مقارنة الأعداد حتى ١٠٠", "week": 8, "page": 70}, {"id": "9-7", "chapter": 9, "name": "ترتيب الأعداد حتى ١٠٠", "week": 8, "page": 72}, {"id": "10-1", "chapter": 10, "name": "مقارنة الأطوال وترتيبها", "week": 9, "page": 80}, {"id": "10-2", "chapter": 10, "name": "وحدات الطول غير القياسية", "week": 9, "page": 82}, {"id": "10-3", "chapter": 10, "name": "أحل المسألة: أخمن ثم أتحقق", "week": 10, "page": 84}, {"id": "10-4", "chapter": 10, "name": "مقارنة الكتل وترتيبها", "week": 10, "page": 88}, {"id": "10-5", "chapter": 10, "name": "مقارنة السعات وترتيبها", "week": 10, "page": 90}, {"id": "11-1", "chapter": 11, "name": "العد بالعشرات", "week": 11, "page": 98}, {"id": "11-2", "chapter": 11, "name": "أحل المسألة: أبحث عن نمط", "week": 11, "page": 100}, {"id": "11-3", "chapter": 11, "name": "لوحة المئة", "week": 12, "page": 104}, {"id": "11-4", "chapter": 11, "name": "العد القفزي: اثنينات، خمسات، عشرات", "week": 12, "page": 106}, {"id": "12-1", "chapter": 12, "name": "المجسمات", "week": 13, "page": 116}, {"id": "12-2", "chapter": 12, "name": "تصنيف المجسمات: يتدحرج، يتراص، ينزلق", "week": 13, "page": 118}, {"id": "12-3", "chapter": 12, "name": "أحل المسألة: أبحث عن نمط", "week": 14, "page": 120}, {"id": "12-4", "chapter": 12, "name": "الأشكال المستوية والمجسمات", "week": 14, "page": 122}, {"id": "12-5", "chapter": 12, "name": "الأشكال المستوية", "week": 14, "page": 126}, {"id": "12-6", "chapter": 12, "name": "الأجزاء المتطابقة", "week": 15, "page": 128}, {"id": "12-7", "chapter": 12, "name": "النصف", "week": 15, "page": 130}, {"id": "12-8", "chapter": 12, "name": "الثلث والربع", "week": 15, "page": 132}, {"id": "13-1", "chapter": 13, "name": "النقود: ريال واحد، ريالان، ٥ ريالات، ١٠ ريالات", "week": 16, "page": 140}, {"id": "13-2", "chapter": 13, "name": "عد النقود", "week": 16, "page": 142}, {"id": "13-3", "chapter": 13, "name": "أحل المسألة: أمثلها", "week": 16, "page": 144}, {"id": "13-4", "chapter": 13, "name": "المبالغ المتساوية", "week": 17, "page": 148}, {"id": "13-5", "chapter": 13, "name": "استعمال النقود", "week": 17, "page": 150}];
+/* Shared cloud reader. All records remain private to the authenticated teacher. */
+const CLOUD_TEACHER_UID="LjIzYFYtuEX78JkDkHvAt8ljMBh1";
+let cloudRows=[],cloudStatusText="لم يتم الاتصال بقاعدة النتائج.",cloudLogged=false,cloudBusyTeacher=false,cloudStop=null,cloudAuth=null,cloudSDK=null,cloudRoster=[],cloudSearch="",cloudSection="",cloudPerson="",cloudFilter="all",cloudLinks={};
+const CLOUD_LINK_KEY="ibtihal-term2-cloud-match-v1";
+try{cloudLinks=JSON.parse(localStorage.getItem(CLOUD_LINK_KEY)||"{}")||{}}catch{}
+const cloudAr=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[+x]);
+const cloudEsc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cloudNorm=x=>String(x||"").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").trim().replace(/\s+/g," ");
+const cloudSec=x=>String(x||"").replace(/[٠-٩]/g,c=>String("٠١٢٣٤٥٦٧٨٩".indexOf(c)));
+const cloudLessons=()=>typeof LESSONS!=="undefined"?LESSONS:TERM2_LESSONS;
+const cloudStudents=()=>typeof ROSTER!=="undefined"?ROSTER.map(x=>({id:x.id,name:x.name,section:String(x.section)})):cloudRoster;
+const cloudKnownLesson=x=>cloudLessons().some(l=>l.id===x);
+function cloudKey(x){return JSON.stringify([String(x.uid||""),cloudNorm(x.name),cloudNorm(x.father),cloudSec(x.section)])}
+function cloudCleanRows(rows){
+ const seen=new Set(),out=[];
+ for(const r of rows){
+  const id=String(r.lesson||"").replace(/^s2-/,""),name=String(r.name||"").trim(),father=String(r.father||"").trim(),section=cloudSec(r.section),correct=Number(r.correct),total=Number(r.total),date=String(r.date||"");
+  if(!String(r.lesson||"").startsWith("s2-")||!cloudKnownLesson(id)||!name||/^(اختبار تقني|اختبارتقني)/.test(name+" "+father)||!["1","2","3","4"].includes(section)||!Number.isInteger(correct)||correct<0||correct>5||total!==5||!date||Number.isNaN(Date.parse(date)))continue;
+  const row={uid:String(r.uid||""),name,father,section,lesson:id,correct,total,date};
+  const key=JSON.stringify([cloudKey(row),id,correct,total,date]);if(seen.has(key))continue;seen.add(key);out.push(row);
+ }
+ return out;
+}
+function cloudMatch(row){
+ const list=cloudStudents().filter(s=>cloudSec(s.section)===row.section),k=cloudKey(row);
+ const manual=cloudLinks[k];if(manual&&list.some(s=>s.id===manual))return manual;
+ const full=cloudNorm([row.name,row.father].filter(Boolean).join(" ")).split(" ").filter(Boolean);
+ if(!full.length)return null;
+ const matches=list.filter(s=>{const t=cloudNorm(s.name).split(" ");return full.length===1?t[0]===full[0]:full.every((v,i)=>t[i]===v)});
+ return matches.length===1?matches[0].id:null
+}
+function cloudGroups(){
+ const byStudent=new Map(),unmatched=new Map();
+ for(const row of cloudRows){const id=cloudMatch(row);if(id){if(!byStudent.has(id))byStudent.set(id,[]);byStudent.get(id).push(row)}else{const k=cloudKey(row);if(!unmatched.has(k))unmatched.set(k,[]);unmatched.get(k).push(row)}}
+ return {byStudent,unmatched}
+}
+function cloudBest(rows){const best=new Map();for(const x of rows){const old=best.get(x.lesson);if(!old||x.correct>old.correct||x.correct===old.correct&&x.date>old.date)best.set(x.lesson,x)}return best}
+function cloudSetLink(token,id){
+ const key=decodeURIComponent(token),rows=cloudRows.filter(x=>cloudKey(x)===key);
+ if(!rows.length)return;
+ if(!id)delete cloudLinks[key];else if(cloudStudents().some(s=>s.id===id&&cloudSec(s.section)===rows[0].section))cloudLinks[key]=id;else return;
+ try{localStorage.setItem(CLOUD_LINK_KEY,JSON.stringify(cloudLinks))}catch{}
+ cloudRenderNow();
+}
+function cloudRenderNow(){
+ const root=document.getElementById("cloudBody");if(root)root.innerHTML=cloudContent();
+ const status=document.getElementById("cloudConnection");if(status)status.textContent=cloudStatusText;
+ const login=document.getElementById("cloudLogin");if(login)login.hidden=cloudLogged;
+ const logout=document.getElementById("cloudLogout");if(logout)logout.hidden=!cloudLogged;const exp=document.getElementById("cloudExport");if(exp)exp.disabled=!cloudRows.length;
+}
+function cloudSide(){return '<div class="panel"><h2>مزامنة نتائج الأكاديمية | الفصل الثاني</h2><p id="cloudConnection" role="status">'+cloudEsc(cloudStatusText)+'</p><div id="cloudLogin" '+(cloudLogged?'hidden':'')+'><form onsubmit="cloudConnect(event)"><label>البريد الإلكتروني للمعلمة <input required type="email" name="email" autocomplete="username"></label><label>كلمة المرور <input required type="password" name="password" autocomplete="current-password"></label><button class="primary" type="submit">دخول ومزامنة مباشرة</button></form><p class="muted">استخدمي حساب لوحة الأكاديمية الحالي. لا تُحفظ كلمة المرور في المكتب.</p></div><button id="cloudLogout" '+(!cloudLogged?'hidden':'')+' onclick="cloudDisconnect()">إنهاء الاتصال</button><div class="line no-print"><a class="btn" href="./">الفصل الثاني للطلاب</a><button id="cloudExport" onclick="cloudDownload()" '+(!cloudRows.length?'disabled':'')+'>تصدير النتائج</button><label class="btn">استيراد ملف النتائج<input type="file" style="display:none" accept=".json,application/json" onchange="cloudImport(this)"></label></div><p class="notice">نتائج التدريب منفصلة عن درجات التقويم الصفّي؛ لا تُستبدل نتائجك اليدوية. لا تُعتمد الأسماء المتشابهة دون مراجعتك.</p></div><div id="cloudBody">'+cloudContent()+'</div>'}
+function cloudContent(){
+ const {byStudent,unmatched}=cloudGroups();
+ const list=cloudStudents().filter(x=>!cloudSection||cloudSec(x.section)===cloudSection);
+ const entries=list.map(x=>({x,attempts:byStudent.get(x.id)||[]}));const shown=entries.filter(({x,attempts})=>(cloudFilter==="all"||cloudFilter==="done"&&attempts.length||cloudFilter==="none"&&!attempts.length)&&cloudNorm(x.name).includes(cloudNorm(cloudSearch)));
+ const n=entries.filter(e=>e.attempts.length).length,skills=entries.reduce((a,e)=>a+[...cloudBest(e.attempts).values()].filter(x=>x.correct>=4).length,0);
+ const attemptCount=entries.reduce((a,e)=>a+e.attempts.length,0);
+ const current=cloudStudents().find(x=>x.id===cloudPerson);
+ const personRows=current?byStudent.get(current.id)||[]:[];
+ let out='<div class="panel"><div class="line no-print"><label>الشعبة <select onchange="cloudSection=this.value;cloudPerson=\'\';cloudRenderNow()"><option value="">الجميع</option>'+[1,2,3,4].map(i=>'<option value="'+i+'" '+(cloudSection===String(i)?'selected':'')+'>أولى '+cloudAr(i)+'</option>').join('')+'</select></label><label>الحالة <select onchange="cloudFilter=this.value;cloudRenderNow()"><option value="all" '+(cloudFilter==="all"?'selected':'')+'>الجميع</option><option value="done" '+(cloudFilter==="done"?'selected':'')+'>لديهم نتائج</option><option value="none" '+(cloudFilter==="none"?'selected':'')+'>لم تصل نتائجهم</option></select></label><label>البحث <input value="'+cloudEsc(cloudSearch)+'" onchange="cloudSearch=this.value;cloudRenderNow()" placeholder="اسم الطالب"></label><button onclick="window.print()">طباعة</button></div><div class="grid">'+cloudStat(list.length,"الطلاب في الكشف")+cloudStat(n,"طلاب لديهم نتائج مطابقة")+cloudStat(attemptCount,"محاولات مسجلة")+cloudStat(skills,"مهارات متقنة (٤/٥ فأكثر)")+'</div></div>';
+ if(current){
+  const best=cloudBest(personRows);
+  out+='<div class="panel"><div class="line no-print"><button onclick="cloudPerson=\'\';cloudRenderNow()">رجوع لقائمة الطلاب</button></div><h2>'+cloudEsc(current.name)+' | أولى '+cloudAr(current.section)+'</h2><p>'+cloudAr(best.size)+' من '+cloudAr(cloudLessons().length)+' دروس جُرّبت، '+cloudAr([...best.values()].filter(a=>a.correct>=4).length)+' دروس متقنة</p><div class="table-wrap"><table><thead><tr><th>الدرس</th><th>أفضل نتيجة</th><th>المحاولات</th><th>التوصية التدريبية</th></tr></thead><tbody>'+cloudLessons().map(l=>{const r=best.get(l.id),attempts=personRows.filter(a=>a.lesson===l.id);return '<tr><td>'+cloudEsc(l.name)+'</td><td>'+(r?cloudAr(r.correct)+'/٥':'—')+'</td><td>'+cloudAr(attempts.length)+'</td><td>'+(!r?'لم يصل تدريب':r.correct>=4?'إثراء':r.correct>=2?'تعزيز':'دعم')+'</td></tr>'}).join('')+'</tbody></table></div><button class="no-print" onclick="cloudPerson=\'\';cloudRenderNow()">رجوع</button></div>'
+ }else{
+  out+='<div class="panel"><h2>متابعة الطلاب</h2><div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الشعبة</th><th>الدروس المجربة</th><th>متقنة</th><th class="no-print">التقرير</th></tr></thead><tbody>'+shown.map(({x,attempts})=>{const b=cloudBest(attempts);return '<tr><td>'+cloudEsc(x.name)+'</td><td>'+cloudAr(x.section)+'</td><td>'+cloudAr(b.size)+'</td><td>'+cloudAr([...b.values()].filter(a=>a.correct>=4).length)+'</td><td class="no-print"><button data-cloud-person="'+cloudEsc(x.id)+'">عرض</button></td></tr>'}).join('')+'</tbody></table></div>'+(!shown.length?'<p class="muted">لا توجد أسماء مطابقة للعرض.</p>':'')+'</div>'
+ }
+ const pending=[...unmatched].filter(([k,rows])=>!cloudSection||rows[0].section===cloudSection);
+ out+='<div class="panel"><h2>مطابقة أسماء الطلاب ('+cloudAr(pending.length)+')</h2><p class="muted">اختاري الاسم الصحيح في الشعبة نفسها. لا تُحتسب المحاولات غير المطابقة ضمن تقارير الطالب.</p>'+(!pending.length?'<p>لا توجد أسماء بانتظار المطابقة.</p>':pending.map(([k,rows])=>{const row=rows[0];return '<div class="line"><div><b>'+cloudEsc(row.name+' '+row.father)+'</b> · أولى '+cloudAr(row.section)+' · '+cloudAr(rows.length)+' محاولة</div><select data-cloud-match="'+cloudEsc(encodeURIComponent(k))+'"><option value="">اختاري الاسم الرسمي</option>'+cloudStudents().filter(x=>cloudSec(x.section)===row.section).map(x=>'<option value="'+cloudEsc(x.id)+'">'+cloudEsc(x.name)+'</option>').join('')+'</select></div>'}).join(''))+'</div>';
+ const linked=[...new Map(cloudRows.filter(r=>cloudLinks[cloudKey(r)]).map(r=>[cloudKey(r),r])).entries()].filter(([k,r])=>!cloudSection||r.section===cloudSection);
+ if(linked.length)out+='<div class="panel"><h2>المطابقات اليدوية المحفوظة</h2>'+linked.map(([k,r])=>'<div class="line"><span>'+cloudEsc(r.name+' '+r.father)+' · '+cloudEsc(cloudStudents().find(x=>x.id===cloudLinks[k])?.name||"غير موجود")+'</span><select data-cloud-match="'+cloudEsc(encodeURIComponent(k))+'"><option value="">إلغاء المطابقة</option>'+cloudStudents().filter(x=>cloudSec(x.section)===r.section).map(x=>'<option value="'+cloudEsc(x.id)+'" '+(cloudLinks[k]===x.id?'selected':'')+'>'+cloudEsc(x.name)+'</option>').join('')+'</select></div>').join('')+'</div>';
+ return out;
+}
+function cloudStat(n,label){return '<div class="stat"><strong>'+cloudAr(n)+'</strong>'+cloudEsc(label)+'</div>'}
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-cloud-person]");if(b){cloudPerson=b.dataset.cloudPerson;cloudRenderNow()}});
+document.addEventListener("change",e=>{if(e.target.dataset?.cloudMatch)cloudSetLink(e.target.dataset.cloudMatch,e.target.value)});
+async function cloudLoadSDK(){
+ if(cloudSDK)return cloudSDK;
+ const [app,a,f]=await Promise.all([import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")]);
+ const instance=app.initializeApp({apiKey:"AIzaSyANrZEbH6Iq2iDkG_qn_QZVx6BPZvNusF0",authDomain:"little-math-academy-45ac0.firebaseapp.com",projectId:"little-math-academy-45ac0",appId:"1:975394385544:web:c5376363eea86f94d5f93d"},"ibtihal-term2-office");
+ const auth=a.getAuth(instance); await a.setPersistence(auth,a.inMemoryPersistence);cloudAuth=auth;
+ cloudSDK={a,f,auth,db:f.getFirestore(instance)};return cloudSDK
+}
+async function cloudConnect(event){
+ event.preventDefault();if(cloudBusyTeacher)return;cloudBusyTeacher=true;
+ const email=event.currentTarget.elements.email.value.trim(),password=event.currentTarget.elements.password.value;event.currentTarget.elements.password.value="";
+ cloudStatusText="جارٍ الاتصال الآمن…";cloudRenderNow();
+ try{
+  const {a,f,auth,db}=await cloudLoadSDK();
+  await a.signInWithEmailAndPassword(auth,email,password);
+  if(auth.currentUser?.uid!==CLOUD_TEACHER_UID){await a.signOut(auth);throw Error("unauthorized")}
+  cloudLogged=true;
+  if(typeof ROSTER==="undefined"){
+   const roster=await f.getDocs(f.collection(db,"students"));
+   cloudRoster=roster.docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.fullName||[x.name,x.father].filter(Boolean).join(" ")),section:cloudSec(x.section)}}).filter(x=>x.name&&["1","2","3","4"].includes(x.section));
+  }
+  cloudStop?.();
+  cloudStop=f.onSnapshot(f.query(f.collection(db,"studentResults"),f.where("lesson",">=","s2-"),f.where("lesson","<","s2.")),snap=>{
+    cloudRows=cloudCleanRows(snap.docs.map(d=>d.data()));cloudStatusText=(snap.metadata.fromCache?"نسخة مؤقتة من السجل":"متصل · تُحدّث النتائج تلقائيًا أثناء فتح اللوحة")+" · "+cloudAr(cloudRows.length)+" محاولة";cloudRenderNow()
+  },err=>{cloudStatusText="تعذر قراءة النتائج السحابية ("+(err.code||"خطأ اتصال")+")؛ يمكنك استيراد النتائج من ملف.";cloudRenderNow()});
+  cloudStatusText="تم تسجيل الدخول، جارٍ انتظار النتائج…";
+ }catch(e){cloudLogged=false;if(cloudAuth&&cloudSDK)try{await cloudSDK.a.signOut(cloudAuth)}catch{};cloudStatusText=e.message==="unauthorized"?"الحساب غير مصرح له بقراءة نتائج الطلاب.":"تعذر الاتصال أو تسجيل الدخول ("+(e.code||"خطأ اتصال")+"). استخدمي الحساب المعتمد أو لوحة الإنترنت."}
+ finally{cloudBusyTeacher=false;cloudRenderNow()}
+}
+async function cloudDisconnect(){cloudStop?.();cloudStop=null;if(cloudAuth&&cloudSDK)try{await cloudSDK.a.signOut(cloudAuth)}catch{}cloudLogged=false;cloudRows=[];cloudRoster=[];cloudPerson="";cloudStatusText="تم إنهاء الاتصال وإخفاء النتائج.";cloudRenderNow()}
+function cloudDownload(){if(!cloudRows.length)return;const body={schema:"academy-semester2-cloud-v1",results:cloudRows.map(r=>({...r,lesson:"s2-"+r.lesson}))};const url=URL.createObjectURL(new Blob([JSON.stringify(body,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="academy-semester2-cloud-results.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
+async function cloudImport(input){
+ const f=input.files[0];input.value="";if(!f)return;
+ try{const data=JSON.parse(await f.text());if(data.schema!=="academy-semester2-cloud-v1"||!Array.isArray(data.results))throw Error();const rows=cloudCleanRows(data.results);if(data.results.length&&!rows.length)throw Error();cloudRows=cloudCleanRows([...cloudRows.map(r=>({...r,lesson:"s2-"+r.lesson})),...data.results]);cloudStatusText="تم استيراد "+cloudAr(rows.length)+" محاولة من الملف (الملف ليس اتصالًا مباشرًا).";cloudRenderNow()}catch(e){cloudStatusText="ملف غير صالح؛ لم تتغير النتائج.";cloudRenderNow()}
+}
+
+const originalRender=cloudRenderNow;
+document.getElementById("app").innerHTML=cloudSide();
+</script></body></html>
