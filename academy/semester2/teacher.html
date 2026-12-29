@@ -33,7 +33,7 @@ function cloudMatch(row){
 }
 function cloudGroups(){
  const byStudent=new Map(),unmatched=new Map();
- for(const row of cloudRows){const id=cloudMatch(row);if(id){if(!byStudent.has(id))byStudent.set(id,[]);byStudent.get(id).push(row)}else{const k=cloudKey(row);if(!unmatched.has(k))unmatched.set(k,[]);unmatched.get(k).push(row)}}
+ for(const row of cloudRows){const id=cloudMatch(row);if(id){if(!byStudent.has(id))byStudent.set(id,[]);const list=byStudent.get(id);if(!list.some(x=>x.lesson===row.lesson&&x.date===row.date&&x.correct===row.correct&&x.total===row.total))list.push(row)}else{const k=cloudKey(row);if(!unmatched.has(k))unmatched.set(k,[]);unmatched.get(k).push(row)}}
  return {byStudent,unmatched}
 }
 function cloudBest(rows){const best=new Map();for(const x of rows){const old=best.get(x.lesson);if(!old||x.correct>old.correct||x.correct===old.correct&&x.date>old.date)best.set(x.lesson,x)}return best}
@@ -107,7 +107,7 @@ async function cloudDisconnect(){cloudStop?.();cloudStop=null;if(cloudAuth&&clou
 function cloudDownload(){if(!cloudRows.length)return;const body={schema:"academy-semester2-cloud-v1",results:cloudRows.map(r=>({...r,lesson:"s2-"+r.lesson}))};const url=URL.createObjectURL(new Blob([JSON.stringify(body,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="academy-semester2-cloud-results.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
 async function cloudImport(input){
  const f=input.files[0];input.value="";if(!f)return;
- try{const data=JSON.parse(await f.text());if(data.schema!=="academy-semester2-cloud-v1"||!Array.isArray(data.results))throw Error();const rows=cloudCleanRows(data.results);if(data.results.length&&!rows.length)throw Error();cloudRows=cloudCleanRows([...cloudRows.map(r=>({...r,lesson:"s2-"+r.lesson})),...data.results]);cloudStatusText="تم استيراد "+cloudAr(rows.length)+" محاولة من الملف (الملف ليس اتصالًا مباشرًا).";cloudRenderNow()}catch(e){cloudStatusText="ملف غير صالح؛ لم تتغير النتائج.";cloudRenderNow()}
+ try{const data=JSON.parse(await f.text());let raw;if(data.schema==="academy-semester2-cloud-v1"&&Array.isArray(data.results))raw=data.results;else if(data.schema==="academy-semester2-results-v1"&&data.results&&typeof data.results==="object"&&String(data.name||"").trim()&&["1","2","3","4"].includes(cloudSec(data.section))){const words=String(data.name).trim().split(/\s+/),name=words.shift(),father=words.join(" ");raw=Object.entries(data.results).flatMap(([id,v])=>(Array.isArray(v.attempts)?v.attempts:[]).map(a=>({uid:"local:"+cloudNorm(data.name)+":"+cloudSec(data.section),name,father,section:cloudSec(data.section),lesson:"s2-"+id,correct:a.score,total:a.total,date:a.date})));}else throw Error();const rows=cloudCleanRows(raw);if(raw.length&&!rows.length)throw Error();cloudRows=cloudCleanRows([...cloudRows.map(r=>({...r,lesson:"s2-"+r.lesson})),...raw]);cloudStatusText="تم استيراد "+cloudAr(rows.length)+" محاولة من الملف (الملف ليس اتصالًا مباشرًا).";cloudRenderNow()}catch(e){cloudStatusText="ملف غير صالح؛ لم تتغير النتائج.";cloudRenderNow()}
 }
 
 const originalRender=cloudRenderNow;
