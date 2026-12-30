@@ -35,6 +35,14 @@ main{max-width:860px;padding:16px 14px 26px}
 @media(min-width:700px){.models{grid-template-columns:repeat(3,minmax(0,1fr))}.model{grid-template-columns:1fr;text-align:center;justify-items:center;padding:16px 12px;gap:8px}.model .model-icon{width:65px;height:65px}.model .go{width:100%}.skills{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){main{padding:12px 10px 22px}.hero{padding:19px 14px}.trophy-orb{width:76px;height:76px;font-size:43px}.hero h1{font-size:25px}.hero p{font-size:14px}.model{grid-template-columns:51px 1fr auto;gap:9px;padding:10px;min-height:76px}.model .model-icon{width:51px;height:51px;font-size:29px}.model .model-title{font-size:19px}.model .go{padding:7px 8px;font-size:13px}.section-title{font-size:20px;margin-top:18px}.card{padding:12px}.road-step small{font-size:10px}.visual{padding:9px}.qtitle{font-size:22px}.digits .digit{min-height:49px}.answer{min-height:57px}.next,.start{min-height:49px}.navrow{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Handwriting space, with a compact numeric confirmation keypad. */
+.inkbox{max-width:470px;margin:8px auto 6px;border:1px solid #c3dedc;border-radius:15px;overflow:hidden;background:white}
+.inkhead{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#eaf6f4;padding:7px 12px;font-size:16px;font-weight:900;color:#144b52}
+.inkhead button{background:white;border:1px solid #b3d3d3;border-radius:9px;padding:4px 12px;color:#123c53;font-size:14px;font-weight:800;min-height:35px}
+.inkcanvas{display:block;width:100%;height:112px;touch-action:none;cursor:crosshair;background:linear-gradient(transparent 46%,#e4edef 46%,#e4edef 47%,transparent 47%,transparent 80%,#d7e6e8 80%,#d7e6e8 81%,transparent 81%)}
+.inknote{margin:7px 0 3px;text-align:center;font-size:13px;line-height:1.5;color:#526d79}
+.entry{min-height:43px;font-size:29px;margin:5px auto 7px;width:86px}.digits{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.digits .digit{min-height:43px;font-size:22px}.digits .erase{font-size:14px}.qtitle{margin:8px 0 10px}.visual{margin-bottom:8px}.track{margin-bottom:9px}
+@media(max-width:420px){.inkcanvas{height:95px}.inkhead{font-size:15px}.digits .digit{min-height:40px}.digits .erase{font-size:13px}.inknote{font-size:12px}.entry{min-height:39px}}
 </style></head><body>
 <header><div><span><img src="./assets/academy-approved-192.png" alt=""> أكاديمية الرياضيات الصغيرة</span><a class="back" href="./">رجوع للأكاديمية</a></div></header>
 <main><div id="app" aria-live="polite"></div><div class="footer"><a class="back" href="./#tests">العودة إلى اختبارات الأكاديمية</a><p>أ. ابتهال الحجيلي</p></div></main>
@@ -90,34 +98,51 @@ function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 let previous=get(storageKey,{}),session=null;
 const labels=['جولة النجوم','جولة الكنز','جولة الأبطال'],icons=['🧩','🔢','🍁','➕'];
 function home(){
- const last=get(resultKey,null);session=null;
+ $('#inkcanvas')?.cleanupInk?.();const last=get(resultKey,null);session=null;
  const roundNames=['جولة النجوم','جولة الكنز','جولة الأبطال'],roundIcons=['⭐','🗝️','🏆'];
  $('#app').innerHTML='<section class="hero"><div class="heroIntro"><div><p class="hero-sub">أكاديمية الرياضيات الصغيرة</p><h1>حقيبة المراجعة التفاعلية</h1><p>أهلاً بك يا بطل الرياضيات!</p><p>أجب، اجمع النجوم، وأكمل جولتك حتى النهاية.</p></div><div class="trophy-orb" aria-hidden="true">🏆</div></div></section><h2 class="section-title">اختر جولتك <small>تدريبات جديدة كل مرة</small></h2><div class="models">'+roundNames.map((label,i)=>'<button class="model" data-model="'+i+'"><span class="model-icon">'+roundIcons[i]+'</span><span><span class="model-title">'+label+'</span><small>٢٠ سؤالًا · ٤٠ درجة</small></span><span class="go">ابدأ</span></button>').join('')+'</div><h2 class="section-title">تدرّب على مهارة</h2><div class="skills">'+groups.map((g,i)=>'<button class="skill" data-skill="'+i+'"><span>'+icons[i]+'</span>'+g+'</button>').join('')+'</div>'+(last?'<div class="last-result">🌟 آخر نتيجة: '+last.label+' — '+ar(last.score)+' من '+ar(last.total)+'</div>':'');
 }
 function start(model,skill){
  let g=skill===undefined?'الكل':groups[skill],res=engine.generate(previous,g);
  previous=res.next;put(storageKey,previous);
- session={model,skill,label:skill===undefined?labels[model]:g,group:g,questions:res.questions,index:0,score:0,answers:[],selected:null,entry:'',checked:false,finished:false};
+ session={model,skill,label:skill===undefined?labels[model]:g,group:g,questions:res.questions,index:0,score:0,answers:[],selected:null,entry:'',ink:[],checked:false,finished:false};
  render();window.scrollTo(0,0);
 }
 function isReady(s,q){return q.options?s.selected!==null:s.entry!==''}
 function response(s,q){return q.options?q.options[s.selected]:ar(s.entry)}
+function setupInk(s){
+ const canvas=$('#inkcanvas');if(!canvas)return;
+ const ctx=canvas.getContext('2d');let active=null;
+ function repaint(){
+   const r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,3);if(!r.width||!r.height)return;
+   canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);ctx.strokeStyle='#12375b';ctx.fillStyle='#12375b';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';
+   for(const a of s.ink){if(!a.length)continue;ctx.beginPath();ctx.arc(a[0][0]*r.width,a[0][1]*r.height,2,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(a[0][0]*r.width,a[0][1]*r.height);for(const p of a.slice(1))ctx.lineTo(p[0]*r.width,p[1]*r.height);ctx.stroke()}
+ }
+ function point(e){const r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]}
+ canvas.addEventListener('pointerdown',e=>{if(s.checked||active!==null||e.button!==0)return;e.preventDefault();active=e.pointerId;canvas.setPointerCapture(active);s.ink.push([point(e)]);repaint()});
+ canvas.addEventListener('pointermove',e=>{if(s.checked||e.pointerId!==active)return;e.preventDefault();const events=e.getCoalescedEvents?.();for(const p of (events?.length?events:[e]))s.ink[s.ink.length-1].push(point(p));repaint()});
+ function end(e){if(e.pointerId===active)active=null}
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>canvas.addEventListener(t,end));
+ $('#clearInk').onclick=()=>{if(s.checked)return;s.ink=[];active=null;repaint()};
+ repaint();if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(!canvas.isConnected){ro.disconnect();return}repaint()});ro.observe(canvas);canvas.cleanupInk=()=>ro.disconnect()}
+}
 function render(){
+ $('#inkcanvas')?.cleanupInk?.();
  const s=session,q=s.questions[s.index],done=s.checked,ready=isReady(s,q),correct=done&&response(s,q)===q.answer;
  const stages=['التصنيف','العدّ','حتى ٢٠','الجمع'];
  const road=s.group==='الكل'?'<div class="road" aria-label="محطات الجولة">'+stages.map((g,i)=>{
    const completed=s.index+(done?1:0)>=(i+1)*5,active=Math.floor(s.index/5)===i;
    return '<div class="road-step '+(completed?'passed':active?'active':'')+'"><span class="road-icon">'+(completed?'✓':icons[i])+'</span><small>'+g+'</small></div>';
  }).join('')+'</div>':'';
- const answerControl=q.options?'<div class="options '+(q.options.length>=3&&q.options.every(o=>o.length<15)?'choices-inline':'')+'">'+q.options.map((o,i)=>'<button type="button" class="answer '+(done?(o===q.answer?'correct':i===s.selected?'wrong':''):i===s.selected?'selected':'')+'" data-answer="'+i+'" aria-pressed="'+(i===s.selected)+'" '+(done?'disabled':'')+'>'+o+'</button>').join('')+'</div>':'<div class="entry" aria-label="إجابتك">'+(s.entry!==''?ar(s.entry):'__')+'</div><div class="digits">'+Array.from({length:10},(_,i)=>'<button class="digit" data-digit="'+i+'" '+(done?'disabled':'')+'>'+ar(i)+'</button>').join('')+'<button class="digit erase" data-erase '+(done?'disabled':'')+'>مسح الرقم</button></div>';
+ const answerControl=q.options?'<div class="options '+(q.options.length>=3&&q.options.every(o=>o.length<15)?'choices-inline':'')+'">'+q.options.map((o,i)=>'<button type="button" class="answer '+(done?(o===q.answer?'correct':i===s.selected?'wrong':''):i===s.selected?'selected':'')+'" data-answer="'+i+'" aria-pressed="'+(i===s.selected)+'" '+(done?'disabled':'')+'>'+o+'</button>').join('')+'</div>':'<div class="inkbox"><div class="inkhead"><span>✎ اكتب بإصبعك هنا</span><button type="button" id="clearInk" '+(done?'disabled':'')+'>مسح</button></div><canvas id="inkcanvas" class="inkcanvas" aria-label="مساحة الكتابة اليدوية" aria-disabled="'+done+'"></canvas></div><p class="inknote">للتصحيح، أدخل العدد الذي كتبته باستخدام الأرقام أدناه.</p><div class="entry" aria-label="إجابتك">'+(s.entry!==''?ar(s.entry):'__')+'</div><div class="digits">'+Array.from({length:10},(_,i)=>'<button class="digit" data-digit="'+i+'" '+(done?'disabled':'')+'>'+ar(i)+'</button>').join('')+'<button class="digit erase" data-erase '+(done?'disabled':'')+'>مسح الرقم</button></div>';
  let milestone=done&&(s.index+1)%5===0&&s.index+1<s.questions.length?'<div class="milestone">🎉 أنهيت محطة! استمر يا بطل.</div>':'';
- $('#app').innerHTML='<section class="card"><div class="progress"><span>'+s.label+' · '+ar(s.index+1)+' من '+ar(s.questions.length)+'</span><span class="score-pill">⭐ '+ar(s.score)+' نجمة</span></div>'+road+'<div class="track"><div style="width:'+((s.index+(done?1:0))/s.questions.length*100)+'%"></div></div><div class="stage">'+q.g+'</div><h1 class="qtitle">'+q.p+'</h1><div class="visual">'+q.v+'</div>'+answerControl+'<div class="feedback '+(correct?'good':done?'bad':'')+'" role="status">'+(done?'<span class="face">'+(correct?'⭐':'💛')+'</span><span>'+(correct?'رائع! حصلت على نجمة. ':'محاولة جميلة، تعلّم من التصحيح. ')+q.h+'</span>':'')+'</div>'+milestone+(done?'<button class="next" data-next>'+(s.index===s.questions.length-1?'عرض نتيجتي':'واصل المغامرة')+'</button>':'<button class="next check" data-check '+(ready?'':'disabled')+'>تحقق من إجابتي</button>')+'<div class="navrow"><button class="sec" data-home>العودة إلى الحقيبة</button></div></section>';
+ $('#app').innerHTML='<section class="card"><div class="progress"><span>'+s.label+' · '+ar(s.index+1)+' من '+ar(s.questions.length)+'</span><span class="score-pill">⭐ '+ar(s.score)+' نجمة</span></div>'+road+'<div class="track"><div style="width:'+((s.index+(done?1:0))/s.questions.length*100)+'%"></div></div><div class="stage">'+q.g+'</div><h1 class="qtitle">'+q.p+'</h1><div class="visual">'+q.v+'</div>'+answerControl+'<div class="feedback '+(correct?'good':done?'bad':'')+'" role="status">'+(done?'<span class="face">'+(correct?'⭐':'💛')+'</span><span>'+(correct?'رائع! حصلت على نجمة. ':'محاولة جميلة، تعلّم من التصحيح. ')+q.h+'</span>':'')+'</div>'+milestone+(done?'<button class="next" data-next>'+(s.index===s.questions.length-1?'عرض نتيجتي':'واصل المغامرة')+'</button>':'<button class="next check" data-check '+(ready?'':'disabled')+'>تحقق من إجابتي</button>')+'<div class="navrow"><button class="sec" data-home>العودة إلى الحقيبة</button></div></section>';setupInk(s);
 }
 function finish(){
  const s=session;s.finished=true;const total=s.questions.length*2,score=s.score*2;
  put(resultKey,{label:s.label,score,total,date:new Date().toISOString()});
  const tally=groups.map(g=>({g,total:s.questions.filter(q=>q.g===g).length,correct:s.answers.filter(a=>a.g===g&&a.correct).length})).filter(t=>t.total);
- $('#app').innerHTML='<section class="card summary"><div class="medal">'+(score===total?'🏆':'🌟')+'</div><h1>'+(score===total?'عبقري الرياضيات!':'أحسنت! أكملت جولتك')+'</h1><div class="score">'+ar(score)+' / '+ar(total)+'</div><p class="summary-note">جمعت '+ar(s.score)+' نجمة ⭐</p><div class="report">'+tally.map(t=>'<div><span>'+t.g+'</span><span>'+ar(t.correct)+' من '+ar(t.total)+'</span></div>').join('')+'</div><button class="start" data-repeat>جولة جديدة بأرقام جديدة</button><div class="navrow"><button class="sec" data-home>اختر جولة أخرى</button></div><p class="last">حُفظت آخر نتيجة على هذا الجهاز.</p></section>';window.scrollTo(0,0);
+ $('#app').innerHTML='<section class="card summary"><div class="medal">'+(score===total?'🏆':'🌟')+'</div><h1>'+(score===total?'عبقري الرياضيات!':'أحسنت! أكملت جولتك')+'</h1><div class="score">'+ar(score)+' / '+ar(total)+'</div><p class="summary-note">جمعت '+ar(s.score)+' نجمة ⭐</p><div class="report">'+tally.map(t=>'<div><span>'+t.g+'</span><span>'+ar(t.correct)+' من '+ar(t.total)+'</span></div>').join('')+'</div><button class="start" data-repeat>جولة جديدة بأرقام جديدة</button><div class="navrow"><button class="sec" data-home>العودة إلى قائمة التدريبات</button></div><p class="last">حُفظت آخر نتيجة على هذا الجهاز.</p></section>';window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -132,7 +157,7 @@ document.addEventListener('click',e=>{
  if('digit'in b.dataset&&!s.checked){if(s.entry.length<2){s.entry=s.entry==='0'?b.dataset.digit:s.entry+b.dataset.digit;render()}return}
  if('erase'in b.dataset&&!s.checked){s.entry=s.entry.slice(0,-1);render();return}
  if('check'in b.dataset&&!s.checked&&isReady(s,q)){s.checked=true;const correct=response(s,q)===q.answer;s.score+=Number(correct);s.answers.push({g:q.g,correct});render();return}
- if('next'in b.dataset&&s.checked){s.index++;if(s.index>=s.questions.length){finish();return}s.selected=null;s.entry='';s.checked=false;render();window.scrollTo(0,0)}
+ if('next'in b.dataset&&s.checked){s.index++;if(s.index>=s.questions.length){finish();return}s.selected=null;s.entry='';s.ink=[];s.checked=false;render();window.scrollTo(0,0)}
 });
 home();
 </script></body></html>
